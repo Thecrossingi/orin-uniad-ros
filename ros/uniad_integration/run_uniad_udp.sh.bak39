@@ -1,0 +1,11 @@
+#!/bin/bash
+# 启动 UniAD FP16 推理（39帧 nuScenes 回放（场景1）），UDP 发送 planning 到 127.0.0.1:9876
+# 注意：必须在 enqueueV2 目录下运行（info.txt 图片为相对路径 data/nuscenes/...）
+set -u
+V2=/home/jichengzhi/liruozhan/toOrinV2
+APP=$V2/DL4AGX_min/uniad-trt/inference_app/enqueueV2
+FRAMES=${1:-39}
+cd "$APP"
+UNIAD_SKIP_VIS=1 ./build/uniad_udp \
+  "$V2/uniad_tiny_fp16.engine" ./build/libuniad_plugin.so \
+  "$V2/uniad_trt_input" "$V2/output_udp" "$FRAMES"

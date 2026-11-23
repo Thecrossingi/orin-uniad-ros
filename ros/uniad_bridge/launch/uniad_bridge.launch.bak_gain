@@ -1,0 +1,10 @@
+<launch>
+  <arg name="max_speed" default="0.15"/>
+  <arg name="enable" default="false"/>
+  <node pkg="uniad_bridge" type="uniad_cmdvel_bridge.py" name="uniad_bridge" output="screen">
+    <param name="max_speed" value="$(arg max_speed)"/>
+    <param name="enable" value="$(arg enable)"/>
+    <param name="wheelbase" value="0.322"/>
+    <param name="watchdog_timeout" value="1.5"/>
+  </node>
+</launch>
